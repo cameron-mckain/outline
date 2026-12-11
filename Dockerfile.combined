@@ -1,7 +1,7 @@
 ARG APP_PATH=/opt/outline
 
 # --- Build stage (from Dockerfile.base) ---
-FROM node:26.12.1 AS base
+FROM node:26.15.0 AS base
 
 ARG APP_PATH
 WORKDIR $APP_PATH
@@ -23,7 +23,7 @@ RUN yarn workspaces focus --production && \
   yarn cache clean
 
 # --- Runner stage (from Dockerfile) ---
-FROM node:26.12.1-slim AS runner
+FROM node:26.15.0-slim AS runner
 
 LABEL org.opencontainers.image.source="https://github.com/cameron-mckain/outline"
 
